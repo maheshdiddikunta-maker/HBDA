@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Restored original pink/gold romantic color palette */
+  --background: #fdf2f8; /* Soft pink background */
+  --foreground: #881337; /* Deep pink text */
+  --card: #fce7f3; /* Light pink card background */
+  --card-foreground: #881337; /* Deep pink text on cards */
+  --popover: #fdf2f8; /* Popover background */
+  --popover-foreground: #881337; /* Popover text */
+  --primary: #be185d; /* Pink primary color */
+  --primary-foreground: #fdf2f8; /* Light text on primary */
+  --secondary: #f3e8ff; /* Light purple secondary */
+  --secondary-foreground: #7c2d12; /* Brown text on secondary */
+  --muted: #fce7f3; /* Muted pink */
+  --muted-foreground: #a21caf; /* Purple text on muted */
+  --accent: #fbbf24; /* Gold accent */
+  --accent-foreground: #92400e; /* Brown text on gold */
+  --destructive: #dc2626; /* Red for errors */
+  --destructive-foreground: #fef2f2; /* Light text on red */
+  --border: #f9a8d4; /* Pink border */
+  --input: #fdf2f8; /* Input background */
+  --ring: rgba(190, 24, 93, 0.3); /* Pink focus ring */
+  --chart-1: #be185d; /* Chart colors */
+  --chart-2: #fbbf24;
+  --chart-3: #a21caf;
+  --chart-4: #f472b6;
+  --chart-5: #fde68a;
+  --radius: 0.5rem;
+  --sidebar: #fce7f3;
+  --sidebar-foreground: #881337;
+  --sidebar-primary: #be185d;
+  --sidebar-primary-foreground: #fdf2f8;
+  --sidebar-accent: #f3e8ff;
+  --sidebar-accent-foreground: #7c2d12;
+  --sidebar-border: #f9a8d4;
+  --sidebar-ring: rgba(190, 24, 93, 0.3);
+}
+
+.dark {
+  --background: #0f0f23;
+  --foreground: #fdf2f8;
+  --card: #1e1b4b;
+  --card-foreground: #fdf2f8;
+  --popover: #1e1b4b;
+  --popover-foreground: #fdf2f8;
+  --primary: #f472b6;
+  --primary-foreground: #0f0f23;
+  --secondary: #312e81;
+  --secondary-foreground: #fdf2f8;
+  --muted: #1e1b4b;
+  --muted-foreground: #c4b5fd;
+  --accent: #fbbf24;
+  --accent-foreground: #0f0f23;
+  --destructive: #dc2626;
+  --destructive-foreground: #fef2f2;
+  --border: #312e81;
+  --input: #1e1b4b;
+  --ring: rgba(244, 114, 182, 0.3);
+  --chart-1: #f472b6;
+  --chart-2: #fbbf24;
+  --chart-3: #c4b5fd;
+  --chart-4: #fb7185;
+  --chart-5: #fde68a;
+  --sidebar: #0f0f23;
+  --sidebar-foreground: #fdf2f8;
+  --sidebar-primary: #f472b6;
+  --sidebar-primary-foreground: #0f0f23;
+  --sidebar-accent: #312e81;
+  --sidebar-accent-foreground: #fdf2f8;
+  --sidebar-border: #312e81;
+  --sidebar-ring: rgba(244, 114, 182, 0.3);
+}
+
+@theme inline {
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-playfair);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+  }
+}
+
+/* Updated animations for elegant black and white theme */
+@keyframes envelope-open {
+  0% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(-90deg);
+  }
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+
+@keyframes card-slide-out {
+  0% {
+    transform: translateY(100%) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(10deg);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.3) rotate(-45deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05) rotate(-10deg);
+  }
+  70% {
+    transform: scale(0.9) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes romantic-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(190, 24, 93, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(251, 191, 36, 0.4);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.envelope-open {
+  animation: envelope-open 2s ease-in-out forwards;
+}
+
+.card-slide-out {
+  animation: card-slide-out 1.5s ease-out forwards;
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+.bounce-in {
+  animation: bounce-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.romantic-glow {
+  animation: romantic-glow 3s ease-in-out infinite;
+}
+
+.heart-trail {
+  pointer-events: none;
+  position: fixed;
+  z-index: 9999;
+  color: #be185d;
+  font-size: 18px;
+  animation: float 2s ease-out forwards;
+}
+
+/* Updated background to use black and white portrait with subtle overlay */
+.romantic-background {
+  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 25%, #f3e8ff 50%, #fde68a 75%, #fbbf24 100%);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
